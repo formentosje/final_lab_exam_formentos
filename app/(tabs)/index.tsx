@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
   Alert,
   FlatList,
   Pressable,
@@ -26,11 +25,10 @@ export default function HomeScreen() {
   const [yearLevel, setYearLevel] = useState("");
   const [students, setStudents] = useState<Student[]>([]);
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [loading, setLoading] = useState(true);
 
-  const tint = useThemeColor({}, "tint");
-  const textColor = useThemeColor({}, "text");
-  const borderColor = useThemeColor({ light: "#ccc", dark: "#444" }, "text");
+  const tint = useThemeColor("tint");
+  const textColor = useThemeColor("text");
+  const borderColor = "#ccc";
 
   useEffect(() => {
     loadStudents();
@@ -38,14 +36,11 @@ export default function HomeScreen() {
 
   async function loadStudents() {
     try {
-      setLoading(true);
       const data = await fetchStudents();
       setStudents(data);
     } catch (e: any) {
       const message = e?.message || e?.toString() || "Unknown error";
       Alert.alert("Error", `Failed to load students\n\n${message}`);
-    } finally {
-      setLoading(false);
     }
   }
 
@@ -172,10 +167,7 @@ export default function HomeScreen() {
           </Pressable>
         </ThemedView>
 
-        {loading ? (
-          <ActivityIndicator size="large" color={tint} style={styles.loader} />
-        ) : (
-          <ThemedView style={styles.table}>
+        <ThemedView style={styles.table}>
             <ThemedView style={[styles.tableHeader, { borderColor }]}>
               <ThemedText style={[styles.colName, styles.headerText]}>
                 Name
@@ -239,7 +231,6 @@ export default function HomeScreen() {
               }
             />
           </ThemedView>
-        )}
       </ScrollView>
     </ThemedView>
   );
@@ -271,9 +262,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 16,
-  },
-  loader: {
-    marginTop: 40,
   },
   button: {
     paddingVertical: 14,
